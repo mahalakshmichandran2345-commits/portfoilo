@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahalakshmi C | Cybersecurity Student</title>
+<meta name="description" content="Portfolio of Mahalakshmi C, first-year B.E. CSE (Cybersecurity) student at KPR Institute of Engineering and Technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1424; --surface:#181f35; --line:#2a3452; --text:#e9edf7; --muted:#9aa4c0;
+  --amber:#ffb454; --ice:#7fd6ff; --on-amber:#1a1204;
+  --head:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Figtree','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f4f6fb; --surface:#ffffff; --line:#d5dbea; --text:#141a2e; --muted:#566080;
+    --amber:#b45f00; --ice:#0b6a94; --on-amber:#ffffff;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#f4f6fb; --surface:#ffffff; --line:#d5dbea; --text:#141a2e; --muted:#566080;
+  --amber:#b45f00; --ice:#0b6a94; --on-amber:#ffffff;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font:400 1.05rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:28px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font:800 1.15rem var(--head);text-decoration:none}
+.logo b{color:var(--amber)}
+nav ul{display:flex;gap:4px;list-style:none;padding:0;overflow-x:auto}
+nav ul a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;white-space:nowrap}
+nav ul a:hover{color:var(--text);background:var(--surface)}
+#theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;width:38px;height:38px;cursor:pointer;font-size:1rem;flex:none}
+
+.hero{padding:84px 0 72px;border-top:0}
+.hero h1{font-size:clamp(2.6rem,9vw,5.6rem);font-weight:800;min-height:1.1em}
+#name{font-variant-ligatures:none}
+.role{margin-top:18px;font-size:clamp(1.1rem,2.6vw,1.5rem);color:var(--ice);font-weight:600}
+.intro{margin-top:18px;max-width:60ch;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1.5px solid var(--line);transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--amber)}
+.btn.primary{background:var(--amber);color:var(--on-amber);border-color:var(--amber)}
+
+.about{display:grid;gap:28px;grid-template-columns:1.4fr 1fr}
+.about p+p{margin-top:14px}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.facts dt{font-weight:600;color:var(--amber);font-size:.95rem}
+.facts dd{margin:2px 0 14px;color:var(--text)}
+.facts dd:last-child{margin-bottom:0}
+
+.projects{display:grid;gap:20px;grid-template-columns:1fr 1fr}
+.proj{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:6px 14px 14px 6px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.proj:nth-child(2){border-left-color:var(--ice)}
+.proj h3{font-size:1.4rem}
+.tag{align-self:flex-start;font-size:.85rem;font-weight:600;padding:3px 12px;border-radius:99px;background:color-mix(in srgb,var(--ice) 16%,transparent);color:var(--ice)}
+.proj p{color:var(--muted)}
+.proj .tech{color:var(--text);font-size:.95rem}
+.proj a.btn{margin-top:auto;align-self:flex-start;padding:9px 18px}
+
+.certs{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.cert{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:transform .15s,border-color .15s}
+.cert:hover{transform:translateY(-3px);border-color:var(--amber)}
+.cert img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;background:#fff}
+.cert span{display:block;padding:12px 14px 2px;font-weight:600;line-height:1.3}
+.cert small{display:block;padding:0 14px 14px;color:var(--muted)}
+.hint{color:var(--muted);margin:-14px 0 24px;font-size:.95rem}
+dialog{border:0;background:transparent;max-width:min(94vw,980px);width:100%;padding:0;margin:auto}
+dialog::backdrop{background:rgba(5,8,18,.85)}
+dialog img{width:100%;max-height:82vh;object-fit:contain;border-radius:10px;background:#fff;display:block}
+dialog p{color:#fff;text-align:center;margin-top:10px;font-weight:600}
+dialog button{position:absolute;top:-6px;right:-2px;background:var(--amber);color:var(--on-amber);border:0;border-radius:99px;width:38px;height:38px;font-size:1.2rem;cursor:pointer;font-weight:700}
+
+.edu{display:grid;gap:0;border-left:2px solid var(--line);margin-left:6px}
+.edu div{padding:0 0 26px 24px;position:relative}
+.edu div::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--amber)}
+.edu h3{font-size:1.2rem}
+.edu p{color:var(--muted)}
+.skills{display:flex;flex-wrap:wrap;gap:12px}
+.skills span{padding:10px 20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;font-weight:600}
+.sub{margin:34px 0 14px;font-size:1.2rem}
+.soft{color:var(--muted)}
+
+.contact p{max-width:55ch;color:var(--muted);margin-bottom:26px}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+
+@media (max-width:760px){
+  .about,.projects{grid-template-columns:1fr}
+  section{padding:56px 0}
+  nav ul{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top">Maha<b>.</b>sec</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="theme" aria-label="Switch light or dark theme">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1 id="name" aria-label="Mahalakshmi C">Mahalakshmi C</h1>
+      <p class="role">First-year B.E. CSE (Cybersecurity) student</p>
+      <p class="intro">I'm learning how systems get attacked and how to defend them. I build small web tools, study networking, and I'm looking for internships where I can learn by doing.</p>
+      <div class="cta">
+        <a class="btn primary" href="resume.pdf" download>Download resume</a>
+        <a class="btn" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About me</h2>
+      <div class="about">
+        <div>
+          <p>I'm a motivated first-year student at KPR Institute of Engineering and Technology, studying Computer Science and Engineering with a specialization in Cybersecurity.</p>
+          <p>I'm interested in cybersecurity, networking and web development. I like turning what I learn into working projects, like a password strength checker that runs fully in the browser.</p>
+          <p>I'm eager to build practical skills through projects, learning opportunities and internships.</p>
+        </div>
+        <dl class="facts">
+          <dt>Studying</dt><dd>B.E. CSE (Cybersecurity), 2026–2030</dd>
+          <dt>College</dt><dd>KPR Institute of Engineering and Technology</dd>
+          <dt>Based in</dt><dd>Tiruppur, Tamil Nadu</dd>
+          <dt>Languages</dt><dd>Tamil, English</dd>
+          <dt>Interests</dt><dd>Cybersecurity, Networking, Web Development</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="proj">
+          <h3>Password Security Analyzer</h3>
+          <span class="tag">Individual project</span>
+          <p>A web tool that checks password strength using length, uppercase and lowercase letters, numbers and symbols, then gives suggestions to make it safer. Passwords are analyzed locally in your browser and never leave your device.</p>
+          <a class="btn" href="https://password-security-analyzer-ji4g.vercel.app" target="_blank" rel="noopener">View live project</a>
+        </article>
+        <article class="proj">
+          <h3>AgriBazaar</h3>
+          <span class="tag">Group project · Ongoing</span>
+          <p>A website that connects farmers directly with customers so farmers can sell their agricultural products without middlemen.</p>
+          <p class="tech">Built with HTML and Python</p>
+          <a class="btn" href="https://agri-marketplace-three.vercel.app" target="_blank" rel="noopener">View live project</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <div class="wrap">
+      <h2>Certificates</h2>
+      <p class="hint">Tap any certificate to view it full size.</p>
+      <div class="certs" id="certs"></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <div class="edu">
+        <div>
+          <h3>B.E. Computer Science and Engineering (Cybersecurity)</h3>
+          <p>KPR Institute of Engineering and Technology · 2026–2030 · First year</p>
+        </div>
+        <div>
+          <h3>Higher Secondary Education</h3>
+          <p>Municipal Higher Secondary School, Kumarnagar · 89.66% (538 marks)</p>
+        </div>
+        <div>
+          <h3>Secondary Education</h3>
+          <p>Municipal High School, Kumaranathapuram · 88.88% (444 marks)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills">
+        <span>Python</span><span>HTML</span><span>Basic Networking</span><span>Microsoft PowerPoint</span>
+      </div>
+      <h3 class="sub">Strengths</h3>
+      <p class="soft">Problem solving, teamwork, communication and continuous learning.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let's connect</h2>
+      <p>I'm open to internships and learning opportunities in cybersecurity, networking and web development. Email me or find me online.</p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:mahachandran345@gmail.com">mahachandran345@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/maha-lakshmi-5b4b44426" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/mahalakshmichandran2345-commits" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Mahalakshmi C. Built with HTML, CSS and JavaScript.</div></footer>
+
+<dialog id="viewer" aria-label="Certificate viewer">
+  <button id="close" aria-label="Close">×</button>
+  <img id="vimg" alt="">
+  <p id="vcap"></p>
+</dialog>
+
+<script>
+/* Decrypt effect on the name */
+(function(){
+  var el=document.getElementById('name'), final='Mahalakshmi C';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var chars='abcdefghijklmnopqrstuvwxyz0123456789#$%&*@', frame=0, total=26;
+  var t=setInterval(function(){
+    var out='';
+    for(var i=0;i<final.length;i++){
+      if(final[i]===' '||i<frame*final.length/total) out+=final[i];
+      else out+=chars[Math.floor(Math.random()*chars.length)];
+    }
+    el.textContent=out; frame++;
+    if(frame>total){el.textContent=final;clearInterval(t);}
+  },55);
+})();
+
+/* Certificates: f = file name inside the "certs" folder */
+var certs=[
+  {t:'Getting Started with Cybersecurity',o:'IBM SkillsBuild · 30 Sep 2026',f:'ibm.jpg'},
+  {t:'Getting Started with Cisco Packet Tracer',o:'Cisco Networking Academy · 12 Nov 2026',f:'cisco.jpg'},
+  {t:'MATLAB Onramp',o:'MathWorks Training Services · 15 Nov 2026',f:'matlab.jpg'},
+  {t:'Gemini Certified Student (K12)',o:'Google for Education · 12 Nov 2026',f:'gemini.jpg'},
+  {t:'Idea Pitch',o:'KPR Institute with ISTE · 10 Oct 2026',f:'idea-pitch.jpg'},
+  {t:'Fathom 1.0',o:'Campus Konnect on Unstop · Participation',f:'fathom.jpg'},
+  {t:'Hands-Only CPR',o:'American Heart Association · 11 Dec 2026',f:'cpr.jpg'}
+];
+var grid=document.getElementById('certs'), dlg=document.getElementById('viewer');
+certs.forEach(function(c){
+  var b=document.createElement('button'); b.className='cert'; b.type='button';
+  var img=document.createElement('img'); img.src='certs/'+c.f; img.alt=c.t+' certificate'; img.loading='lazy';
+  var s=document.createElement('span'); s.textContent=c.t;
+  var m=document.createElement('small'); m.textContent=c.o;
+  b.append(img,s,m);
+  b.onclick=function(){
+    document.getElementById('vimg').src=img.src;
+    document.getElementById('vimg').alt=img.alt;
+    document.getElementById('vcap').textContent=c.t+' · '+c.o;
+    dlg.showModal();
+  };
+  grid.appendChild(b);
+});
+document.getElementById('close').onclick=function(){dlg.close()};
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+
+/* Theme toggle */
+document.getElementById('theme').onclick=function(){
+  var r=document.documentElement, dark=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0f1424';
+  r.setAttribute('data-theme',dark?'light':'dark');
+};
+</script>
+</body>
+</html>
